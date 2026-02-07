@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バレンタイン 恋愛コミュニケーション・テンプレート集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item .icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .template-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .template-section h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .template-text {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .ok-section {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border-radius: 15px;
+            padding: 20px 15px;
+        }
+
+        .ng-section {
+            background: linear-gradient(135deg, #ffa8a8 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px 15px;
+        }
+
+        .ok-section h3,
+        .ng-section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .example-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .flowchart {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .flow-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0;
+            color: #f5576c;
+        }
+
+        .temperature-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .temperature-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .temperature-item .level {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #856404;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- カバーページ -->
+        <div class="page active" id="cover">
+            <div class="header">
+                <h1>💕 バレンタイン<br>恋愛コミュニケーション・テンプレート集</h1>
+                <p>重くならない、ちょうどいい距離感の伝え方</p>
+            </div>
+            <div class="content">
+                <p style="text-align: center; margin-bottom: 20px; color: #666;">気になるカテゴリーを選んでください</p>
+                <div class="menu-grid">
+                    <button class="menu-item" onclick="showPage('gift')">
+                        <div class="icon">🎁</div>
+                        <div class="title">プレゼントを<br>渡すときの言葉</div>
+                    </button>
+                    <button class="menu-item" onclick="showPage('expression')">
+                        <div class="icon">💬</div>
+                        <div class="title">程よい<br>気持ちの伝え方</div>
+                    </button>
+                    <button class="menu-item" onclick="showPage('reaction')">
+                        <div class="icon">😊</div>
+                        <div class="title">反応が薄いときの<br>対処法</div>
+                    </button>
+                    <button class="menu-item" onclick="showPage('followup')">
+                        <div class="icon">✨</div>
+                        <div class="title">翌日の<br>フォローメッセージ</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎁 プレゼントを渡すときの言葉 -->
+        <div class="page" id="gift">
+            <div class="header">
+                <h1>🎁 プレゼントを渡すときの言葉</h1>
+            </div>
+            <div class="content">
+                <div class="template-section">
+                    <h3>💫 さりげなく渡す派</h3>
+                    <div class="template-text">
+                        「いつもありがとう。気持ちだけだけど、受け取ってくれたら嬉しいな」
+                    </div>
+                    <p style="font-size: 12px; color: #666;">✓ 自然体で重くならない<br>✓ 相手にプレッシャーをかけない</p>
+                </div>
+
+                <div class="template-section">
+                    <h3>💝 ストレート派</h3>
+                    <div class="template-text">
+                        「バレンタインだから、あなたに渡したくて。喜んでもらえると嬉しい」
+                    </div>
+                    <p style="font-size: 12px; color: #666;">✓ 素直な気持ちを伝える<br>✓ でも押し付けない程よいバランス</p>
+                </div>
+
+                <div class="template-section">
+                    <h3>🌸 照れ屋さん派</h3>
+                    <div class="template-text">
+                        「これ、よかったらどうぞ...！美味しいって評判だったから」
+                    </div>
+                    <p style="font-size: 12px; color: #666;">✓ 照れ隠しで可愛らしい印象<br>✓ 品質アピールで会話のきっかけに</p>
+                </div>
+
+                <button class="back-button" onclick="showPage('cover')">← カバーに戻る</button>
+            </div>
+        </div>
+
+        <!-- 💬 程よい気持ちの伝え方 -->
+        <div class="page" id="expression">
+            <div class="header">
+                <h1>💬 気持ちを伝えすぎない程よい表現</h1>
+            </div>
+            <div class="content">
+                <div class="comparison-grid">
+                    <div class="ok-section">
+                        <h3>✅ OK例</h3>
+                        <div class="example-item">
+                            一緒にいると楽しいから、これからもよろしくね
+                        </div>
+                        <div class="example-item">
+                            あなたと過ごす時間が好きです
+                        </div>
+                        <div class="example-item">
+                            いつもありがとう。大切に思ってるよ
+                        </div>
+                    </div>
+
+                    <div class="ng-section">
+                        <h3>❌ NG例</h3>
+                        <div class="example-item">
+                            あなたがいないと生きていけない
+                        </div>

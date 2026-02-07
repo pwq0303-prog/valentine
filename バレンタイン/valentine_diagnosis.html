@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋愛タイプ診断 | バレンタイン</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+            width: 100%;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.6);
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #f5576c;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .answer-option {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .answer-option:hover {
+            transform: translateX(5px);
+            border-color: #f5576c;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .result-container {
+            text-align: center;
+        }
+
+        .result-type {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .result-emoji {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .result-description {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #555;
+            text-align: left;
+        }
+
+        .result-description h3 {
+            color: #f5576c;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .result-description ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-description li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .result-description li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f5576c;
+            font-weight: bold;
+        }
+
+        .recommendation {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .recommendation h3 {
+            color: #2d6a4f;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .recommendation p {
+            color: #2d6a4f;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .template-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #2d6a4f;
+            font-style: italic;
+            color: #555;
+        }
+
+        .action-buttons {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .share-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- スタート画面 -->
+        <div class="screen active" id="start-screen">
+            <div class="header">
+                <h1>💕 恋愛タイプ診断</h1>
+                <p>あなたにぴったりなバレンタインの伝え方</p>
+            </div>
+            <div class="content">
+                <div class="intro-text">
+                    <p>7つの質問で、あなたの恋愛タイプと<br>最適なアプローチ方法を診断します✨</p>
+                    <p style="margin-top: 15px;">所要時間：約2分</p>
+                </div>
+                <button class="start-button" onclick="startQuiz()">診断スタート 🎀</button>
+            </div>
+        </div>
+
+        <!-- 質問画面 -->
+        <div class="screen" id="quiz-screen">
+            <div class="header">
+                <h1>💕 恋愛タイプ診断</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-container">
+                    <div class="question-number" id="question-number"></div>
+                    <div class="question-text" id="question-text"></div>
+                    <div id="answers-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 結果画面 -->
+        <div class="screen" id="result-screen">
+            <div class="header">
+                <h1>💕 診断結果</h1>
+            </div>
+            <div class="content">
+                <div class="result-container">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <div class="result-type" id="result-type"></div>
+                    <div class="result-description" id="result-description"></div>
+                    <div class="recommendation" id="recommendation"></div>
+                    <div class="action-buttons">
+                        <button class="action-button" onclick="viewTemplates()">📚 全テンプレートを見る</button>
+                        <button class="action-button" onclick="restartQuiz()">🔄 もう一度診断する</button>
+                    </div>
+                    <div class="share-text">診断結果をシェアして友達も診断してもらおう💕</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 質問データ
+        const questions = [
+            {
+                question: "普段の恋愛スタイルは？",
+                answers: [
+                    { text: "じっくり考えて慎重に行動する", type: "A" },
+                    { text: "直感を信じて素直に行動する", type: "B" },
+                    { text: "さりげなく、でも確実にアプローチ", type: "C" },
+                    { text: "友達として仲良くなってから", type: "D" }
+                ]
+            },
+            {
+                question: "彼との関係性は？",
+                answers: [
+                    { text: "付き合って間もない（3ヶ月未満）", type: "C" },
+                    { text: "3ヶ月〜1年くらい", type: "B" },
+                    { text: "1年以上の長い関係", type: "A" },
+                    { text: "まだ友達関係", type: "D" }
+                ]
+            },
+            {
+                question: "愛情表現について、あなたは？",
+                answers: [
+                    { text: "言葉でしっかり伝えたい", type: "B" },
+                    { text: "行動で示すことが多い", type: "A" },
+                    { text: "恥ずかしくて直接は言えない", type: "C" },
+                    { text: "さりげなく伝えるのが
